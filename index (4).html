@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark Conference · UNIUYO Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Permanent+Marker&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6e1d6;--ink:#17130e;--mute:#6a6459;--line:#cbc4b5;--o:#ff6a00;--od:#c24700;--card:#f3efe6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.02em}
+.mk{font-family:"Permanent Marker",cursive}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="brush" x="-4%" y="-40%" width="108%" height="180%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.004 0.42" numOctaves="3" seed="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.0015 0.8" numOctaves="2" seed="9" result="n2"/>
+<feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.35" result="streak"/>
+<feComposite in="streak" in2="d" operator="in" result="s"/>
+<feComponentTransfer in="s" result="s2"><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+<feMerge><feMergeNode in="d"/><feMergeNode in="s2"/></feMerge>
+</filter>
+</defs></svg>
+
+<style>
+.sw{position:fixed;z-index:0;pointer-events:none;background:var(--o);opacity:.2;filter:url(#brush);transform:rotate(-7deg)}
+.s1{right:-12vw;bottom:62px;width:78vw;height:64px}
+.s2{right:-20vw;bottom:128px;width:58vw;height:30px}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;height:74px;padding:0 20px;display:flex;justify-content:space-between;align-items:center;background:transparent}
+.band{position:absolute;left:-50px;right:-50px;top:-40px;bottom:2px;background:var(--o);filter:url(#brush);z-index:-1}
+.brand{display:flex;align-items:center;gap:14px;color:var(--ink);font-size:clamp(17px,4.6vw,24px);text-transform:uppercase}
+.brand img{width:50px;height:50px;border-radius:12px;border:2px solid var(--ink);transform:rotate(-4deg);display:block;box-shadow:3px 3px 0 var(--ink)}
+#count{font-family:"Permanent Marker",cursive;font-size:17px;color:var(--ink)}
+.drips{position:fixed;top:56px;left:0;width:100%;height:110px;z-index:4;pointer-events:none}
+.prog{position:fixed;left:0;bottom:0;height:9px;width:0;background:var(--o);border-radius:0 9px 9px 0;z-index:6;transition:width .5s ease}
+main{position:relative;z-index:2;min-height:100%;display:flex;align-items:center;justify-content:center;padding:130px 22px 60px}
+.scr{width:100%;max-width:660px;animation:in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(18px) rotate(.4deg)}to{opacity:1;transform:none}}
+</style>
+<i class="sw s1"></i><i class="sw s2"></i>
+<div class="prog" id="prog"></div>
+<div class="bar"><i class="band"></i><span class="brand disp"><img id="hl" alt="Spark Conference logo"><span>UNIUYO Edition</span></span><span id="count"></span></div>
+<svg class="drips" id="drips" aria-hidden="true"></svg>
+<main><div id="stage"></div></main>
+
+<style>
+.kick{display:inline-block;font-family:"Permanent Marker",cursive;font-size:20px;color:var(--od);transform:rotate(-3deg);margin-bottom:10px}
+.intro h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(34px,8.6vw,62px);line-height:1.04;letter-spacing:-.03em;margin:4px 0 24px}
+.paint{position:relative;display:inline-block;color:#fff;padding:0 .18em;z-index:0;white-space:normal}
+.paint::before{content:"";position:absolute;inset:.04em -.28em .0em -.28em;background:var(--o);z-index:-1;transform:rotate(-1deg);filter:url(#brush)}
+.lead{color:var(--mute);font-size:17px;max-width:540px}
+.fine{font-family:"Permanent Marker",cursive;color:var(--ink);font-size:16px;margin-top:22px;opacity:.75}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--o);color:var(--ink);border:2.5px solid var(--ink);font:800 17px "Bricolage Grotesque",sans-serif;letter-spacing:.01em;padding:16px 30px;border-radius:8px;cursor:pointer;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.ghost{background:none;border:0;color:var(--ink);font:400 17px "Permanent Marker",cursive;cursor:pointer;margin-top:30px;margin-left:20px;padding:10px 4px;opacity:.65}
+.ghost:hover{opacity:1}
+</style>
+
+<style>
+.qn{font-family:"Permanent Marker",cursive;font-size:19px;color:var(--od);transform:rotate(-2deg);display:inline-block}
+.q{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(27px,6.4vw,44px);line-height:1.08;letter-spacing:-.025em;margin:10px 0 10px}
+.sub{color:var(--mute);font-size:16px;margin-bottom:26px}
+.fld{width:100%;background:transparent;border:0;border-bottom:3px solid var(--ink);color:var(--ink);font:500 22px Inter,sans-serif;padding:12px 0;outline:none;border-radius:0}
+.fld::placeholder{color:#8b8579}
+.fld:focus{border-bottom-color:var(--o)}
+textarea.fld{resize:none;min-height:140px;line-height:1.55;border:2.5px solid var(--ink);padding:16px;border-radius:8px;font-size:18px;background:var(--card);box-shadow:5px 5px 0 var(--o)}
+textarea.fld:focus{border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.opts{display:grid;gap:14px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:2.5px solid var(--ink);color:var(--ink);font:800 18px/1.25 "Bricolage Grotesque",sans-serif;padding:18px;border-radius:8px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.opt small{display:block;color:var(--mute);font:400 14.5px Inter,sans-serif;margin-top:4px}
+.opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.opt.on{background:var(--o)}
+.opt.on small{color:var(--ink)}
+.chk{flex:none;width:22px;height:22px;border-radius:50%;border:2.5px solid var(--ink);margin-top:1px;position:relative;background:var(--card)}
+.on .chk{background:var(--ink)}
+.on .chk::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--o);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:var(--card);border:2.5px solid var(--ink);color:var(--ink);font:800 15.5px "Bricolage Grotesque",sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.chip:hover{transform:translate(-1px,-1px) rotate(-1deg)}
+.chip.on{background:var(--o)}
+.hint{font-family:"Permanent Marker",cursive;color:var(--mute);font-size:15px;margin-top:14px}
+</style>
+
+<style>
+.done{text-align:center}
+.done .ring{width:84px;height:84px;margin:0 auto 22px;background:var(--o);border:3px solid var(--ink);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;display:grid;place-items:center;box-shadow:5px 5px 0 var(--ink);transform:rotate(-6deg)}
+.done .ring svg{width:38px;height:38px}
+.done h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(32px,8vw,54px);line-height:1.05;letter-spacing:-.03em;margin-bottom:16px}
+.done p{color:var(--mute);max-width:480px;margin:0 auto;font-size:17px}
+.grp{margin-top:32px;background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:26px 22px 30px;box-shadow:7px 7px 0 var(--o);text-align:center}
+.grp .kick{margin-bottom:6px}
+.grp p{font-size:15.5px;color:var(--ink);margin-bottom:0}
+.sec2{background:none;margin-top:16px}
+.sig{margin-top:36px;font-family:"Permanent Marker",cursive;font-size:17px;color:var(--ink);opacity:.7}
+</style>
+
+<script>
+var TEAM_LINK = "https://chat.whatsapp.com/EiRHmceOwfq1EKQfanbrc9";
+var GENERAL_LINK = "https://chat.whatsapp.com/LtlcVeqUM3AAQ8oZMubd5S";
+var WA_NUMBER = "";
+var LOGO = "logo.jpg";
+// Paste your Formspree endpoint here so every answer is emailed to you, e.g. https://formspree.io/f/abcdwxyz
+var FORM_ENDPOINT = "";
+
+var Q = [
+ {id:"name",t:"text",q:"First things first. What should we call you?",ph:"Your full name",req:1},
+ {id:"dept",t:"text",q:"Which faculty and department are you in?",sub:"Add your level too, if you like.",ph:"Faculty, department, level",req:1},
+ {id:"phone",t:"text",q:"What is the best WhatsApp number to reach you on?",sub:"Only the Spark team will see this.",ph:"+234 …",mode:"tel"},
+ {id:"mind",t:"area",q:"Outside your course, what do you keep thinking about?",sub:"The ideas that follow you home."},
+ {id:"problem",t:"area",q:"What is one problem around you that you wish someone would solve?",sub:"On campus, in your community, or beyond."},
+ {id:"build",t:"area",q:"Give yourself a year, the right people and real support. What do you build, or change?"},
+ {id:"started",t:"area",q:"What have you already started, or taught yourself?",sub:"Small counts. Unfinished counts too."},
+ {id:"blocker",t:"area",q:"What has been stopping you from doing more?",sub:"Be honest. That is how we learn what to fix."},
+ {id:"topics",t:"chips",q:"What should Spark be about?",sub:"Pick as many as feel true.",opts:["Technology & innovation","Entrepreneurship","Leadership","Purpose & faith","Career & skills","Arts & creativity","Mental wellbeing","Research & ideas","Social impact","Money & wealth"]},
+ {id:"role",t:"choice",req:1,q:"Almost done. How do you want to be part of this?",opts:[
+   {v:"volunteer",l:"I want to help build Spark",s:"Join the team that plans and runs it."},
+   {v:"community",l:"I want to be part of the community",s:"Attend, think and grow with us."},
+   {v:"unsure",l:"I am still deciding",s:"Start with the community. You can move later."}]},
+ {id:"share",t:"area",q:"One last thing. Is there an idea, a story or anything you would love to share with the Spark community?",sub:"Optional. Spark is a stage for voices like yours."}
+];
+var A = {}, idx = -1, stage = document.getElementById("stage");
+var NS="http://www.w3.org/2000/svg";
+
+function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function setProg(){ document.getElementById("prog").style.width = (idx<0?0:Math.min(100,(idx/Q.length)*100))+"%";
+  document.getElementById("count").textContent = (idx>=0&&idx<Q.length)? (idx+1)+" / "+Q.length : ""; }
+
+/* deterministic pseudo-random so the paint looks the same every time */
+function rng(seed){ return function(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
+
+function buildDrips(){
+  var W=Math.max(320,window.innerWidth), svg=document.getElementById("drips");
+  svg.setAttribute("viewBox","0 0 "+W+" 110"); svg.setAttribute("preserveAspectRatio","none");
+  var w=15, ds=[[W-124,66],[W-92,26],[W-60,44],[W-28,16]], out="";
+  ds.forEach(function(d){ var x=d[0], L=d[1], hw=w/2;
+    out+='<path d="M'+x+' 0 h'+w+' v'+L+' a'+hw+' '+hw+' 0 0 1 -'+w+' 0 Z" fill="url(#pg)"/>';
+    out+='<rect x="'+(x+3.5)+'" y="6" width="2.6" height="'+(L-4)+'" rx="1.3" fill="#fff" opacity=".38"/>'; });
+  out+='<circle cx="'+(ds[0][0]+7.5)+'" cy="'+(ds[0][1]+28)+'" r="5" fill="url(#pg)"/>';
+  svg.innerHTML='<defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#ff7d1a"/><stop offset="1" stop-color="#ff5a00"/></linearGradient></defs>'+out;
+}
+
+function intro(){
+  idx=-1; setProg(); stage.replaceChildren();
+  var s=el("div","scr intro");
+  s.appendChild(el("span","kick","Spark Conference is coming."));
+  var h=el("h1"); h.append("Before we build the room, we want to hear "); h.appendChild(el("span","paint","the people who will fill it.")); s.appendChild(h);
+  s.appendChild(el("p","lead","A gathering is coming to our campus for students who think, reason and refuse to just pass through. We will not decide it for you. Tell us what you want, and we will shape Spark around it."));
+  var b=el("button","btn","Begin the conversation  →"); b.onclick=function(){ show(0); }; s.appendChild(b);
+  s.appendChild(el("p","fine","About 2 minutes. Honest beats polished."));
+  stage.appendChild(s);
+}
+
+function show(i){
+  idx=i; setProg(); stage.replaceChildren();
+  var d=Q[i], s=el("div","scr");
+  s.appendChild(el("div","qn","Question "+(i+1)));
+  s.appendChild(el("h2","q",d.q));
+  s.appendChild(el("p","sub",d.sub||""));
+  var nxt=el("button","btn",i===Q.length-1?"Send my answers  →":"Continue  →");
+  var field;
+  function check(){ var v=A[d.id]; var ok = d.req ? (Array.isArray(v)?v.length>0:!!(v&&String(v).trim())) : true; nxt.disabled=!ok; }
+  if(d.t==="text"||d.t==="area"){
+    field = d.t==="text"? el("input","fld"):el("textarea","fld");
+    field.placeholder=d.ph||"Type your answer here…"; field.value=A[d.id]||"";
+    if(d.mode) field.setAttribute("inputmode",d.mode);
+    field.maxLength = d.t==="text"?120:1200;
+    field.oninput=function(){ A[d.id]=field.value; check(); };
+    field.onkeydown=function(e){ if(e.key==="Enter" && (d.t==="text"||e.ctrlKey||e.metaKey) && !nxt.disabled){ e.preventDefault(); go(); } };
+    s.appendChild(field);
+    if(d.t==="area") s.appendChild(el("p","hint","A few honest sentences is plenty."));
+  } else if(d.t==="chips"){
+    var w=el("div","chips"); A[d.id]=A[d.id]||[];
+    d.opts.forEach(function(o){ var c=el("button","chip"+(A[d.id].indexOf(o)>-1?" on":""),o);
+      c.onclick=function(){ var a=A[d.id], k=a.indexOf(o); if(k>-1) a.splice(k,1); else a.push(o); c.classList.toggle("on"); check(); }; w.appendChild(c); });
+    s.appendChild(w);
+  } else {
+    var w2=el("div","opts");
+    d.opts.forEach(function(o){ var b=el("button","opt"+(A[d.id]===o.v?" on":""));
+      b.appendChild(el("span","chk")); var t=el("span"); t.appendChild(document.createTextNode(o.l)); t.appendChild(el("small",null,o.s)); b.appendChild(t);
+      b.onclick=function(){ A[d.id]=o.v; w2.querySelectorAll(".opt").forEach(function(x){x.classList.remove("on")}); b.classList.add("on"); check(); }; w2.appendChild(b); });
+    s.appendChild(w2);
+  }
+  function go(){ if(i===Q.length-1) finish(); else show(i+1); }
+  nxt.onclick=go; s.appendChild(nxt);
+  var back=el("button","ghost",i===0?"← back":"← previous"); back.onclick=function(){ if(i===0) intro(); else show(i-1); }; s.appendChild(back);
+  stage.appendChild(s); check();
+  if(field && window.innerWidth>700) setTimeout(function(){ field.focus(); },250);
+}
+
+function withTimeout(p,ms){ return Promise.race([p,new Promise(function(r){ setTimeout(function(){ r(null); },ms); })]); }
+
+async function save(){
+  if(!FORM_ENDPOINT) return;
+  try{
+    await withTimeout(fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({name:A.name||"",faculty_department_level:A.dept||"",whatsapp:A.phone||"",on_my_mind:A.mind||"",problem_to_solve:A.problem||"",would_build:A.build||"",already_started:A.started||"",holding_me_back:A.blocker||"",topics:(A.topics||[]).join(", "),role:A.role||"",wants_to_share:A.share||""})}),8000);
+  }catch(e){}
+}
+
+async function finish(){
+  idx=Q.length; setProg();
+  stage.replaceChildren();
+  var w=el("div","scr done"); w.appendChild(el("p","lead","Sending…")); stage.appendChild(w);
+  await save();
+  thanks();
+}
+
+function thanks(){
+  document.getElementById("prog").style.width="100%";
+  document.getElementById("count").textContent="";
+  stage.replaceChildren();
+  var vol = A.role==="volunteer", first=(A.name||"").trim().split(/\s+/)[0]||"friend";
+  var s=el("div","scr done");
+  var ring=el("div","ring"); ring.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#17130e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; s.appendChild(ring);
+  var h=el("h2"); h.append(vol?"Welcome to the team, ":"You are in, "); h.appendChild(el("span","paint",first+".")); s.appendChild(h);
+  s.appendChild(el("p",null, vol
+    ? "Thank you for saying yes to building this. The people who shape Spark are the ones who show up early. Your next step is the team room."
+    : "Thank you. Your voice now helps decide what Spark becomes. Your next step is the community room, where everything will be announced first."));
+  var g=el("div","grp"); g.appendChild(el("span","kick",vol?"The Team Volunteers":"The General Waiting Room"));
+  g.appendChild(el("p",null,vol?"Where the planning happens. Join with intention.":"Updates, ideas and conversations, in one place."));
+  var a=el("a","btn",vol?"Join the Team group  →":"Join the General group  →"); a.href=vol?TEAM_LINK:GENERAL_LINK; a.target="_blank"; a.rel="noopener"; g.appendChild(a);
+  s.appendChild(g);
+  if(WA_NUMBER){ var wa=el("a","btn sec2","Send my answers to the team on WhatsApp");
+    var msg="Spark UNIUYO Edition. My answers%0A%0AName: "+encodeURIComponent(A.name||"")+"%0ADept: "+encodeURIComponent(A.dept||"")+"%0APhone: "+encodeURIComponent(A.phone||"")+"%0A%0AOn my mind: "+encodeURIComponent(A.mind||"")+"%0AProblem: "+encodeURIComponent(A.problem||"")+"%0AWould build: "+encodeURIComponent(A.build||"")+"%0AStarted: "+encodeURIComponent(A.started||"")+"%0AHolding me back: "+encodeURIComponent(A.blocker||"")+"%0ATopics: "+encodeURIComponent((A.topics||[]).join(", "))+"%0ARole: "+encodeURIComponent(A.role||"")+"%0AWants to share: "+encodeURIComponent(A.share||"");
+    wa.href="https://wa.me/"+WA_NUMBER+"?text="+msg; wa.target="_blank"; wa.rel="noopener"; s.appendChild(wa); }
+  s.appendChild(el("p","sig","Igniting minds. Shaping futures."));
+  stage.appendChild(s);
+}
+
+document.getElementById("hl").src=LOGO;
+buildDrips();
+var rz; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(function(){ buildDrips(); },200); });
+intro();
+</script>
+</body>
+</html>
