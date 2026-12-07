@@ -41,7 +41,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-se
 #count{font-family:"Permanent Marker",cursive;font-size:17px;color:var(--ink)}
 .drips{position:fixed;top:56px;left:0;width:100%;height:110px;z-index:4;pointer-events:none}
 .prog{position:fixed;left:0;bottom:0;height:9px;width:0;background:var(--o);border-radius:0 9px 9px 0;z-index:6;transition:width .5s ease}
-main{position:relative;z-index:2;min-height:100%;display:flex;align-items:center;justify-content:center;padding:130px 22px 60px}
+main{position:relative;z-index:2;min-height:100%;display:flex;align-items:center;justify-content:center;padding:130px 22px 100px}
 .scr{width:100%;max-width:660px;animation:in .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes in{from{opacity:0;transform:translateY(18px) rotate(.4deg)}to{opacity:1;transform:none}}
 </style>
@@ -101,6 +101,11 @@ textarea.fld:focus{border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
 .grp .kick{margin-bottom:6px}
 .grp p{font-size:15.5px;color:var(--ink);margin-bottom:0}
 .sec2{background:none;margin-top:16px}
+.spread{margin-top:34px;padding-top:26px;border-top:2.5px dashed var(--ink)}
+.spread h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(22px,5.4vw,30px);line-height:1.15;letter-spacing:-.02em;margin:4px 0 8px}
+.spread p{font-size:15.5px}
+.srow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.srow .btn{margin-top:18px;padding:13px 22px;font-size:15px}
 .sig{margin-top:36px;font-family:"Permanent Marker",cursive;font-size:17px;color:var(--ink);opacity:.7}
 </style>
 
@@ -230,6 +235,15 @@ function thanks(){
   g.appendChild(el("p",null,vol?"Where the planning happens. Join with intention.":"Updates, ideas and conversations, in one place."));
   var a=el("a","btn",vol?"Join the Team group  →":"Join the General group  →"); a.href=vol?TEAM_LINK:GENERAL_LINK; a.target="_blank"; a.rel="noopener"; g.appendChild(a);
   s.appendChild(g);
+  var url=location.href.split("#")[0], msg2="I just joined Spark Conference, UNIUYO Edition: a community of students who think and build something meaningful. Add your voice (2 minutes): "+url;
+  var sp=el("div","spread"); sp.appendChild(el("span","kick","Now pass it on"));
+  sp.appendChild(el("h3",null,"Share this with your friends and classmates."));
+  sp.appendChild(el("p",null,"The more voices we hear, the better Spark gets. Help us spread the news."));
+  var row=el("div","srow");
+  var w1=el("a","btn","Share on WhatsApp"); w1.href="https://wa.me/?text="+encodeURIComponent(msg2); w1.target="_blank"; w1.rel="noopener"; row.appendChild(w1);
+  var c1=el("button","btn sec2","Copy link"); c1.onclick=function(){ try{ navigator.clipboard.writeText(url).then(function(){ c1.textContent="Copied ✓"; },function(){ c1.textContent=url; }); }catch(e){ c1.textContent=url; } }; row.appendChild(c1);
+  if(navigator.share){ var n1=el("button","btn sec2","More options"); n1.onclick=function(){ try{ navigator.share({title:"Spark Conference · UNIUYO Edition",text:msg2,url:url}); }catch(e){} }; row.appendChild(n1); }
+  sp.appendChild(row); s.appendChild(sp);
   if(WA_NUMBER){ var wa=el("a","btn sec2","Send my answers to the team on WhatsApp");
     var msg="Spark UNIUYO Edition. My answers%0A%0AName: "+encodeURIComponent(A.name||"")+"%0ADept: "+encodeURIComponent(A.dept||"")+"%0APhone: "+encodeURIComponent(A.phone||"")+"%0A%0AOn my mind: "+encodeURIComponent(A.mind||"")+"%0AProblem: "+encodeURIComponent(A.problem||"")+"%0AWould build: "+encodeURIComponent(A.build||"")+"%0AStarted: "+encodeURIComponent(A.started||"")+"%0AHolding me back: "+encodeURIComponent(A.blocker||"")+"%0ATopics: "+encodeURIComponent((A.topics||[]).join(", "))+"%0ARole: "+encodeURIComponent(A.role||"")+"%0AWants to share: "+encodeURIComponent(A.share||"");
     wa.href="https://wa.me/"+WA_NUMBER+"?text="+msg; wa.target="_blank"; wa.rel="noopener"; s.appendChild(wa); }
